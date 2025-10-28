@@ -1,0 +1,37 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uploads</title>
+    <link rel="stylesheet" href="{% static 'css/sidebar.css'%}">
+    <link rel="icon" href="{% static 'images/ascentra.webp'%}">
+    <style>
+
+        .bbtn {
+            text-decoration: none;
+            color: black;
+            margin: 1rem;
+            background-color: red;
+            padding: .5rem;
+            border-radius: .5rem
+            ;
+        }
+
+    </style>
+</head>
+<body>
+    {% include 'sidebar.html'%}
+    <div class="container">
+        <div class="content">
+
+            <a href="{% url "blue_uploads" %}" class="bbtn">Upload blueprint</a>
+            
+            <a href="{% url "pla_uploads" %}" class="bbtn">Upload planet and world</a>
+        </div>
+    </div>
+</body>
+</html>

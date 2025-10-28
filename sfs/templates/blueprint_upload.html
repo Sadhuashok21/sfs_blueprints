@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="Spaceflight Simulator blueprint, planets and worlds uploading in ASHOK SFS">
+    <title>ASHOK SFS - Blueprint Upload | Spaceflight Simulator</title>
+    <link rel="stylesheet" href="{% static 'css/upload.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sidebar.css' %}">
+    <link rel="icon" href="{% static  'images/ascentra.webp' %}">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8687126461256058"
+    crossorigin="anonymous"></script>
+</head>
+<body>
+    {% include 'sidebar.html' %}
+    <div class="container">
+        <div class="content">
+            <h1 align="center">Upload blueprint</h1>
+            <div class="google_ad">
+                <!-- upload_ad -->
+                <ins class="adsbygoogle"
+                    style="display:block; width: 100%"
+                    data-ad-client="ca-pub-8687126461256058"
+                    data-ad-slot="3087513906"
+                    data-ad-format="auto"
+                    data-full-width-responsive="true"></ins>
+                <script>
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+            <form action="" method="POST" enctype="multipart/form-data">
+                
+            {% csrf_token %}
+                <table>
+                    <tr>
+                        <td>
+                            <div class="input-container">
+                                <input type="text" id="name" name="name" placeholder=" ">
+                                
+                                <label for="name">Blueprint name</label>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="input-container">
+                                <input type="text" id="name" name="bp_link" placeholder=" ">
+                                
+                                <label for="bp_link">Blueprint sharing link</label>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="input-container">
+                                <input type="file" accept="image/*" name="image" id="image" placeholder=" ">
+                                
+                                <label for="image">Image of blueprint</label>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="input-container">
+                                <input type="file" accept="image/*" name="image2" id="image2" placeholder=" ">
+                                
+                                <label for="image2">Image2 of blueprint</label>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="input-container">
+                                <input type="file" accept="image/*" name="image3" id="image3" placeholder=" ">
+                                
+                                <label for="image3">Image3 of blueprint</label>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="input-container">
+                                <input type="file" accept=".zip" name="zipfile" id="zipfile" placeholder=" ">
+                                
+                                <label for="zipfile">Zip file</label>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center"><input type="submit" value="Upload"></td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+    </div>
+    <script src="../../{% static 'js/sidebar.js' %}" defer></script>
+</body>
+</html>

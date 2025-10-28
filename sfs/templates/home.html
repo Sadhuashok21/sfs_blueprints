@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="Ascentra Solutions provides blueprints for spaceflight simulator(sfs) in category format and giving all blueprints with free of cost. It provides blueprints, planets and worlds for SFS(Spaceflight Simulator) gaming">
+    <meta name="keywords" content="Ascentra Solutions SFS blueprints, planets and worlds, download blueprints">
+    <title>ASHOK SFS - HOME | Spaceflight Simulator(SFS)</title>
+    <link rel="stylesheet" href="{% static 'css/home.css'%}">
+    <link rel="stylesheet" href="{% static 'css/sidebar.css'%}">
+    <link rel="icon" href="{% static 'images/ascentra.webp' %}">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8687126461256058"
+    crossorigin="anonymous"></script>
+</head>
+<body>
+    {% include 'sidebar.html' %}
+    <div class="container">
+        <div class="content">
+
+            <h1>Top Blueprints</h1>
+
+            <div class="google_ad" style="width: 100%;">
+                <!-- home_ad -->
+                <ins class="adsbygoogle"
+                    style="display:block; width: 100%"
+                    data-ad-client="ca-pub-8687126461256058"
+                    data-ad-slot="5796500665"
+                    data-ad-format="auto"
+                    data-full-width-responsive="true"></ins>
+                <script>
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+
+            <div class="blueprint_con">
+
+                {% for blueprint in blueprints%}
+                <div class="blueprint">
+                    <img src="{% static ''%}{{blueprint.image}}" fetchpriority="high" alt="Image" class="search_img">
+                    <h2>{{ blueprint.name}}</h2>
+                    <button class="blueprint_btn" onclick="redirect('{{blueprint.blueprint_id}}', '{{blueprint.user_id}}', 'blueprints/')">Download now</button>
+                </div>
+                {% endfor %}
+            </div>
+
+            <h1>Top Planets and worlds</h1>
+
+            <div class="blueprint_con">
+
+                {% for planet in planetsandworlds%}
+                <div class="blueprint">
+                    <img src="{% static ''%}{{ planet.image }}" fetchpriority="high" alt="Image" class="search_img">
+                    <h2>{{planet.name}}</h2>
+                    <button class="blueprint_btn" onclick="redirect_pla('{{planet.planet_id}}', '{{planet.user_id}}', 'planetsandworlds/')">Download now</button>
+                </div>
+                {% endfor%}
+            </div>
+
+            <h1>Categories</h1>
+
+            <div id="google_ad" style="width:100%;">
+                <ins class="adsbygoogle"
+                    style="display:block; width: 100%"
+                    data-ad-client="ca-pub-8687126461256058"
+                    data-ad-slot="4910707362"
+                    data-ad-format="auto"
+                    data-full-width-responsive="true"></ins>
+     
+            </div>
+
+            {% for category in categories %}
+            <div class="blueprint_box">
+                <img src="{% static 'images/' %}{{ category.blueprint_img}}" alt="logo" class="blueprint_img" fetchpriority="high" align="center">
+                <h2 align="center">{{ category.blueprint_name}}</h2>
+                
+                <div class="features">
+                    <p>{{ category.blueprint_para }}</p>
+                </div>
+                
+                <br>
+                <button onclick="redirect_cat('{{ category.category_id }}')" class="download_btn" align="center">
+                    <svg  width="16" height="16" fill="currentColor" class="as as-download" viewBox="0 0 16 16">
+                        <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/>
+                        <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"/>
+                    </svg>
+                    &ensp; Explore {{category.blueprint_category}}
+                </button>
+                
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <br><br><br>
+    <script src="{% static 'js/sidebar.js' %}" defer></script>
+</body>
+</html>

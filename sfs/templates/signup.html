@@ -1,0 +1,116 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ascentra Solutions account creation with free of cost">
+    <meta name="keywords" content="Ascentra Solutions, every one can create account">
+    <title>Account Creation || Ascentra Solutions</title>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+    <link rel="icon" href="{% static 'images/ascentra.webp' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="heading">
+            <img src="{% static 'images/ascentra.webp' %}" alt="logo" loading="lazy"
+            width="40" height="40"> &ensp; <h1>Ascentra Solutions</h1>
+        </div>
+        <br>
+        <br>
+        <div class="content">
+            <form action="" method="POST">
+                {% csrf_token %}
+                <h2 align="center">Log in to Ascentra Solutions</h2>
+                <table>
+                    <tr>
+                        <td>
+                            <font color="red">{% if messages %}
+                                
+                                {% for message in messages %}
+                                {% if forloop.last %}
+                                    {{ message }}
+                                    {% endif%}
+                                {% endfor %}
+                                
+                            {% endif %}
+                            
+                            </font>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <svg width="16" height="16" fill="currentColor" class="as as-person-circle" viewBox="0 0 16 16">
+                                <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/>
+                                <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"/>
+                            </svg>
+
+                            <div class="input-container">
+                                <input type="email" name="name" id="name" placeholder=" " autocomplete="email" required>
+                                <label for="name">Username</label>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <svg width="16" height="16" fill="currentColor" class="as as-person-circle" viewBox="0 0 16 16">
+                                <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/>
+                                <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"/>
+                            </svg>
+
+                            <div class="input-container">
+                                <input type="text" name="email" id="email" placeholder=" " autocomplete="email" required>
+                                <label for="email">Email</label>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>                    
+                            <svg width="16" height="16" fill="currentColor" class="as as-lock" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M8 0a4 4 0 0 1 4 4v2.05a2.5 2.5 0 0 1 2 2.45v5a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 2 13.5v-5a2.5 2.5 0 0 1 2-2.45V4a4 4 0 0 1 4-4M4.5 7A1.5 1.5 0 0 0 3 8.5v5A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 11.5 7zM8 1a3 3 0 0 0-3 3v2h6V4a3 3 0 0 0-3-3"/>
+                            </svg>
+                            <div class="input-container">
+                                <input type="password" name="password" id="password" placeholder=" " autocomplete="current-password" required>
+                                <label for="password">Password</label>
+                            </div>
+                          
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>                    
+                            <svg width="16" height="16" fill="currentColor" class="as as-lock" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M8 0a4 4 0 0 1 4 4v2.05a2.5 2.5 0 0 1 2 2.45v5a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 2 13.5v-5a2.5 2.5 0 0 1 2-2.45V4a4 4 0 0 1 4-4M4.5 7A1.5 1.5 0 0 0 3 8.5v5A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 11.5 7zM8 1a3 3 0 0 0-3 3v2h6V4a3 3 0 0 0-3-3"/>
+                            </svg>
+                            <div class="input-container">
+                                <input type="password" name="con_password" id="con_password" placeholder=" " autocomplete="current-password" required>
+                                <label for="con_password">Confirm password</label>
+                            </div>
+                          
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><p>Already have an account. Log in &nbsp;<a href="{% url 'login'%}"> here</a></p></td>
+                    </tr>
+                    <tr>
+                        <td><input type="submit" value="Sign up" align="center"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <p>
+                                <svg width="16" height="16" fill="currentColor" class="as as-c-circle" viewBox="0 0 16 16">
+                                    <path d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0M8.146 4.992c-1.212 0-1.927.92-1.927 2.502v1.06c0 1.571.703 2.462 1.927 2.462.979 0 1.641-.586 1.729-1.418h1.295v.093c-.1 1.448-1.354 2.467-3.03 2.467-2.091 0-3.269-1.336-3.269-3.603V7.482c0-2.261 1.201-3.638 3.27-3.638 1.681 0 2.935 1.054 3.029 2.572v.088H9.875c-.088-.879-.768-1.512-1.729-1.512"/>
+                                </svg>&ensp;
+                                 Copyright 2025 || All rights reserved.
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,318 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    font-size: 16px;
+    font-family: Sans-Serif;
+}
+
+.as {
+    width: 20px;
+    height: 20px;
+}
+
+.toolbar {
+    width: 100vw;
+    position: fixed;
+    top: 0;
+    background: #f2f2f2;
+    height: 40px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-right: .5rem;
+    padding-left: .5rem;
+}
+
+.toolbar .grid {
+    display: flex;
+    align-items: center;
+    margin-right: 1rem;
+    cursor: pointer;
+}
+
+.toolbar .toolbar_logo {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+}
+
+.toolbar input {
+    height: 30px;
+    width: 150px;
+    padding-left: .5rem;
+    padding-right: .5rem;
+    border-top-left-radius: .4rem;
+    border-bottom-left-radius: .4rem;
+}
+
+.toolbar .search form {
+    display: flex;
+    align-items: center;
+}
+
+.toolbar .search_btn {
+    height: 33.5px;
+    padding: .3rem;
+    background-color: rgb(33, 105, 230);
+    cursor: pointer;
+    border-top-right-radius: .4rem;
+    border-bottom-right-radius: .4rem;
+}
+
+.toolbar .signin {
+    margin-right: 2rem;
+}
+
+.sidebar {
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    z-index: 100;
+    background: #f4f4f4;
+    top: 40px;
+    width: 200px;
+    overflow-y: auto;
+    display: block;
+}
+
+.sidebar.active {
+    display: none;
+}
+
+
+
+.sidebar a, .bottom_nav a, .toolbar a {
+    text-decoration: none;
+    color: black;
+}
+
+.sidebar_icons {
+    display: flex;
+    align-items: center;
+    border: 1px solid black;
+    margin: .5rem;
+    padding: .5rem;
+    border-radius: .5rem;
+    background: aliceblue
+}
+
+.sidebar_icons.fill {
+    background: rgb(0, 183, 255);
+}
+
+.fill {
+    display: none;
+}
+
+.sidebar_icon_name {
+    margin-left: .5rem;
+}
+
+.sidebar.active ~ .container {
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.sidebar ul, .bottom_nav ul, .social_media_icons {
+    list-style-type: none;
+}
+
+.bottom_nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 50px;
+    display: flex;
+    z-index: 100;
+    align-items: center;
+    justify-content: space-evenly;
+    background: #f2f2f2;
+}
+
+.bottom_nav ul {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    width: 100%;
+}
+
+.bottom_icons {
+    display: grid;
+    justify-items: center;
+
+}
+
+.container {
+    margin-left: 200px;
+}
+
+.sidebar.active ~ .container {
+    width: 98vw;
+}
+
+.social_media_icons {
+    display: flex;
+    align-items: center;
+}
+
+.social_media_icons li {
+    margin: .5rem;
+}
+.bottom_nav {
+    display: none;
+}
+
+
+.sidebar li .sidebar_icons:hover {
+    background-color: rgb(50, 150, 190);
+}
+
+
+
+
+.content {
+    display: grid;
+    justify-items: center;
+}
+
+#blueprint {
+    display: grid;
+    justify-items: center;
+    min-height: 300px;
+}
+
+.blueprint_box {
+    border-radius: .5rem;
+    border: 1px solid black;
+    padding: .5rem;
+    display: grid;
+    justify-items: center;
+    width: 100%;
+    max-width: 700px;
+    margin: .7rem;
+}
+
+.blueprint_img {
+    width: 250px;
+    height: 141px;
+    border-radius: .5rem;
+
+}
+
+.blueprint_bar {
+    width: 95%;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    border: 1px solid black;
+    padding: .5rem;
+    border-radius: .5rem;
+}
+.blueprint_icon {
+    display: flex;
+    align-items: center;
+}
+.blueprint_icon_count {
+    margin-left: .5rem;
+    margin-right: .5rem
+}
+.download_btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: .5rem;
+    padding: .5rem;
+    background: skyblue;
+    border: 1px solid black;
+    color: black;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.top_blueprints {
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    width: 100%;
+}
+.top_name {
+    margin: .5rem;
+    border: 1px solid black;
+    padding: .2rem;
+    border-radius: .3rem;
+    cursor: pointer;
+}
+.top_name.active {
+    background: skyblue;
+}
+.blueprint_icon.fill {
+    display: none;
+}
+
+
+
+.pages {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pages a {
+    text-decoration: none;
+    color: black
+}
+
+.page_no {
+    border: 1px solid black;
+    padding: .3rem;
+    border-radius: .2rem;
+    margin: 5px;
+}
+
+
+
+@media only screen and (min-width: 0px) and (max-width: 900px) { 
+    .blueprint_box {
+        max-width: 400px;
+    }
+}
+
+@media only screen and (min-width: 0px) and (max-width: 400px) {
+    .blueprint_box {
+        max-width: 300px;
+    }
+
+    .share {
+        display: none;
+    }
+}
+
+
+
+
+
+@media only screen and (min-width: 0px) and (max-width: 600px) {
+    .search {
+        display: none;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .container {
+        margin-left: 10px;
+        margin-right: 10px;
+    }
+
+    .bottom_nav {
+        display: flex;
+    }
+
+
+    .toolbar .as-list {
+        display: none;
+    }
+}
